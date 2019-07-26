@@ -33,7 +33,7 @@ Updated: 2019-07-26
 
 After updating my Firefox containers ([accetto/xubuntu-vnc-firefox][accetto-xubuntu-vnc-firefox] and others based on it) to Firefox version **68.0** I've experienced permanent tab crashes (wellknown `Gah. Your tab just crashed.` problem).
 
-The problem is not new, but unfortunatelly the previously helping fix does not seem to help any more (see the [Issue #3][this-issue-3]).
+The problem is not new, but unfortunately the previously helping fix does not seem to help any more (see the [Issue #3][this-issue-3]).
 
 Therefore I've decided to stay on the previous version **67.0.4**, which does not crash at all, but I've faced another problem with some containers, that have used persisted Firefox profiles.
 
