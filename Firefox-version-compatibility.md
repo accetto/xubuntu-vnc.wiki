@@ -2,6 +2,9 @@
 
 Updated: 2019-07-26
 
+<!-- spell-checker: disable -->
+<!-- markdownlint-disable MD024 -->
+
 - [Firefox Version Compatibility](#firefox-version-compatibility)
   - [Introduction](#introduction)
   - [How to reproduce crashing of version 68.0](#how-to-reproduce-crashing-of-version-680)
@@ -29,9 +32,11 @@ Updated: 2019-07-26
       - [compatibility.ini](#compatibilityini-4)
       - [How to recognize](#how-to-recognize-4)
 
+<!-- spell-checker: disable-->
+
 ## Introduction
 
-After updating my Firefox containers ([accetto/xubuntu-vnc-firefox][accetto-xubuntu-vnc-firefox] and others based on it) to Firefox version **68.0** I've experienced permanent tab crashes (wellknown `Gah. Your tab just crashed.` problem).
+After updating my Firefox containers ([accetto/xubuntu-vnc-firefox][accetto-docker-xubuntu-vnc-firefox] and others based on it) to Firefox version **68.0** I've experienced permanent tab crashes (wellknown `Gah. Your tab just crashed.` problem).
 
 The problem is not new, but unfortunately the previously helping fix does not seem to help any more (see the [Issue #3][this-issue-3]).
 
@@ -239,7 +244,7 @@ LastAppDir=/usr/lib/firefox/browser
 [image tags]: https://hub.docker.com/r/accetto/xubuntu-vnc-firefox/tags
 
 [this-issue-3]: https://github.com/accetto/xubuntu-vnc/issues/3
-[accetto-xubuntu-vnc-firefox]: https://hub.docker.com/r/accetto/xubuntu-vnc-firefox
+[accetto-docker-xubuntu-vnc-firefox]: https://hub.docker.com/r/accetto/xubuntu-vnc-firefox
 
 [image-you-have-launched-an-older-version-of-firefox]: images/you-have-launched-an-older-version-of-firefox.JPG
 

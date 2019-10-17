@@ -1,5 +1,7 @@
 # Image Hierarchy
 
+Updated: 2019-09-01
+
 ## Project xubuntu-vnc
 
 The following diagram illustrates the current image hierarchy:
