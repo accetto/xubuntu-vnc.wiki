@@ -82,9 +82,9 @@ The script is intended to be used by the other script, but it can be also useful
 
 #### version_sticker.sh
 
-If this script is executed inside a container without an argument, then it returns the **current version sticker value** of the particular docker image. This value is newly calculated and it is based on the current versions of the essential applications.
+If this script is executed inside a container without an argument, then it returns the **current version sticker value** of the container. This value is newly calculated and it is based on the current versions of the essential applications in the container.
 
-The **current** version sticker value will differ from the **persisted** value (see below), if any of the included application have been updated to another version since the docker image has been built.
+The **current** version sticker value will differ from the **persisted** value (see below), if any of the included application have been updated to another version.
 
 For example, executing the script inside a container created from the image [accetto/xubuntu-vnc-firefox][accetto-docker-xubuntu-vnc-firefox] will currently return the following value:
 
@@ -109,7 +109,7 @@ Ubuntu 18.04.3
 Firefox 69.0.2
 ```
 
-If the script is called with the argument `-V` (upper case `v`), then it prints out verbose versions of some more applications from the image.
+If the script is called with the argument `-V` (upper case `v`), then it prints out verbose versions of some more applications.
 
 For example, for the container from above the output will currently look like this:
 
