@@ -84,7 +84,7 @@ The script is intended to be used by the other script, but it can be also useful
 
 If this script is executed inside a container without an argument, then it returns the **current version sticker value** of the container. This value is newly calculated and it is based on the current versions of the essential applications in the container.
 
-The **current** version sticker value will differ from the **persisted** value (see below), if any of the included application have been updated to another version.
+The **current** version sticker value will differ from the **persisted** value (see below), if any of the included application has been updated to another version.
 
 For example, executing the script inside a container created from the image [accetto/xubuntu-vnc-firefox][accetto-docker-xubuntu-vnc-firefox] will currently return the following value:
 
@@ -97,7 +97,7 @@ ubuntu18.04.3-firefox69.0.2
 
 However, the script recognizes two more arguments.
 
-If it is called with the argument `-v` (lower case `v`), then it prints out verbose versions of the essential applications, that are included in the **version sticker value**.
+If it is called with the argument `-v` (lower case `v`), then it prints out verbose versions of the essential applications that are included in the **version sticker value**.
 
 For example, for the container from above the output will currently look like this:
 
