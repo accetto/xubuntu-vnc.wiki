@@ -1,6 +1,6 @@
 # Version Sticker
 
-Updated: 2019-10-17
+Updated: 2019-10-18
 
 <!-- spell-checker: disable -->
 
@@ -82,9 +82,11 @@ The script is intended to be used by the other script, but it can be also useful
 
 #### Script `version_sticker.sh`
 
-If this script is called without an argument, then it returns the **version sticker value** string of the particular docker image.
+If this script is executed inside a container without an argument, then it returns the **current version sticker value** of the particular docker image. This value is newly calculated and it is based on the current versions of the essential applications.
 
-For example, calling it inside a container created from the image [accetto/xubuntu-vnc-firefox][accetto-docker-xubuntu-vnc-firefox] will currently return the following value:
+The **current** version sticker value will differ from the **persisted** value (see below), if any of the included application have been updated to another version since the docker image has been built.
+
+For example, executing the script inside a container created from the image [accetto/xubuntu-vnc-firefox][accetto-docker-xubuntu-vnc-firefox] will currently return the following value:
 
 ```bash
 /dockerstartup/version_sticker.sh
@@ -95,9 +97,9 @@ ubuntu18.04.3-firefox69.0.2
 
 However, the script recognizes two more arguments.
 
-If called with the argument `-v` (lower case `v`), then it prints out the verbose versions of the applications, included in the **version sticker value**.
+If it is called with the argument `-v` (lower case `v`), then it prints out verbose versions of the essential applications, that are included in the **version sticker value**.
 
-For example, for the container from above it will currently look like this:
+For example, for the container from above the output will currently look like this:
 
 ```bash
 /dockerstartup/version_sticker.sh -v
@@ -107,9 +109,9 @@ Ubuntu 18.04.3
 Firefox 69.0.2
 ```
 
-If called with the argument `-V` (upper case `v`), then it prints out the verbose versions of selected applications from the image.
+If the script is called with the argument `-V` (upper case `v`), then it prints out verbose versions of some more applications from the image.
 
-For example, for the container from above it will currently look like this:
+For example, for the container from above the output will currently look like this:
 
 ```bash
 /dockerstartup/version_sticker.sh -v
@@ -121,8 +123,6 @@ VIM 8.0
 TigerVNC 1.9.0
 Firefox 69.0.2
 ```
-
-Of course, the actual version values will be different after the applications are updated.
 
 ### Version sticker persistence
 
