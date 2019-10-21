@@ -121,6 +121,9 @@ Ubuntu 18.04.3
 Mousepad 0.4.0
 VIM 8.0
 TigerVNC 1.9.0
+curl 7.58.0
+Git 2.17.1
+jq 1.6
 Firefox 69.0.2
 ```
 
