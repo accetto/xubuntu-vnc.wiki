@@ -1,6 +1,6 @@
 # Firefox multi-process in Docker containers
 
-Updated: 2020-06-15
+Updated: 2020-10-10
 
 <!-- spell-checker: disable -->
 
@@ -16,6 +16,7 @@ Updated: 2020-06-15
   - [Swapping process modes in releases since June 2020](#swapping-process-modes-in-releases-since-june-2020)
     - [Releases till Firefox 76.0.1](#releases-till-firefox-7601)
     - [Releases since Firefox 77.0.1](#releases-since-firefox-7701)
+    - [Releases since Firefox 81.0](#releases-since-firefox-810)
   - [Hints about how to check](#hints-about-how-to-check)
     - [How to check multi-process in Firefox](#how-to-check-multi-process-in-firefox)
     - [How to check shared memory size in containers](#how-to-check-shared-memory-size-in-containers)
@@ -28,9 +29,11 @@ Firefox multi-process (also known as **Electrolysis** or just **E10S**) can caus
 
 In Firefox versions till **67.0.4** it was possible to disable multi-process by setting the Firefox preferences **browser.tabs.remote.autostart** and **browser.tabs.remote.autostart.2** to **false**.
 
-Mozilla has removed this possibility in Firefox **68.0**. Since than it can be done only by setting the environment variable **MOZ_FORCE_DISABLE_E10S** to some non-empty value.
+Mozilla has removed this possibility in Firefox **68.0**. Since than it could be done only by setting the environment variable **MOZ_FORCE_DISABLE_E10S** to some non-empty value.
 
 However, disabling multi-process in Firefox **77.0.1** caused ugly scrambling of almost all web pages, because they were not decompressed.
+
+Mozilla has fixed the problem in the next release, but they warned about not supporting the **MOZ_FORCE_DISABLE_E10S** switch in future. Indeed, by Firefox **81.0** I've noticed, that the environment variable has no effect any more.
 
 ## Using multi-process in containers
 
@@ -134,11 +137,15 @@ There was always also an image tagged `multiprocess`, which was built that way.
 
 ### Releases since Firefox 77.0.1
 
-In image releases containing Firefox **77.0.1** and newer the process modes have been swapped.
+In images containing Firefox **77.0.1** and newer the process modes have been swapped.
 
-The images tagged `latest` and `default` use multi-process and therefore they require larger shared memory then the default **64MB** set by Docker.
+The images tagged `latest` and `default` used multi-process and therefore they require larger shared memory then the default **64MB** set by Docker.
 
-The image tagged  `multiprocess` has been replaced by another one, which is tagged `singleprocess` and which disables multi-process as has been described above.
+For some time I've maintained also `singleprocess` images intended for scenarios, where increasing the shared memory size is not possible or not wanted.
+
+### Releases since Firefox 81.0
+
+By Firefox **81.0** I've noticed, that the environment variable **MOZ_FORCE_DISABLE_E10S** has no effect any more. Since then all images run Firefox in multi-process mode and there are no `singleprocess` images.
 
 ## Hints about how to check
 

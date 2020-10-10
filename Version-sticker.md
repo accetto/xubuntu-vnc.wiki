@@ -1,6 +1,6 @@
 # Version Sticker
 
-Updated: 2019-10-21
+Updated: 2020-10-10
 
 <!-- spell-checker: disable -->
 
@@ -15,6 +15,7 @@ Updated: 2019-10-21
     - [Version sticker persistence](#version-sticker-persistence)
   - [Usage](#usage)
     - [Using version sticker during building](#using-version-sticker-during-building)
+      - [Important note](#important-note)
     - [Using version sticker for badges](#using-version-sticker-for-badges)
       - [util-refresh-readme.sh](#util-refresh-readmesh)
 
@@ -160,7 +161,7 @@ The `test` hook script creates a container and gets the **expected version stick
 
 Both values are then compared and if they match, the `test` hook script returns `0`. It means success and the new image is pushed into the repository. Otherwise the script returns `1` and the build pipeline is interrupted.
 
-If the `test` has succeeded, then also an archive copy of the new image is pushed into the repository. The copy's tag value includes the version sticker value. However, this happens only by production images.
+If the `test` has succeeded, then also an additional archive copy of the new image could be pushed into the repository. The copy's tag value would include the version sticker value.
 
 For example, for the image from above the following image tags would be pushed into the repository:
 
@@ -169,7 +170,13 @@ accetto/xubuntu-vnc-firefox:latest
 accetto/xubuntu-vnc-firefox:ubuntu18.04.3-firefox69.0.2
 ```
 
-Only the `latest` image will be overwritten after releasing a new image version.
+Only the `latest` image would be overwritten after releasing a new image version.
+
+#### Important note
+
+Automatic archiving can cause image pollution on Docker Hub. Therefor it should be used only if there is a reason for it, e.g. needing older images for testing.
+
+After using it for some time to prove the concept, I've removed it from my repositories in October 2020.
 
 ### Using version sticker for badges
 
