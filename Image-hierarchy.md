@@ -1,6 +1,6 @@
 # Image Hierarchy
 
-Updated: 2019-12-20
+Updated: 2021-02-20
 
 ## Project xubuntu-vnc
 
